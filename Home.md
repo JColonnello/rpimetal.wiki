@@ -10,7 +10,7 @@ An out-of-the-box development environment for baremetal programming on a physica
   * Pre-built libraries: libc (Newlib), libm, libz, and libbfd
   * clangd language server (with [bear](https://github.com/rizsotto/Bear) for build system integration)
   * QEMU for emulation
-  * [Full list of tools...](toolchain/Dockerfile)
+  * [Full list of tools...](../toolchain/Dockerfile)
 
 * **Preconfigured VS Code workspace** (recommended IDE):
   * Dev Container configuration for instant setup
@@ -22,7 +22,6 @@ An out-of-the-box development environment for baremetal programming on a physica
   * Static linking (simplest approach)
   * Dynamic ELF loading with runtime symbol resolution
   * Thread-local storage (TLS) support
-  * [Bootloader documentation](bootloaders/README.md)
 
 * **Modular kernel components**:
   * Interrupt handling (IRQ)
@@ -33,16 +32,12 @@ An out-of-the-box development environment for baremetal programming on a physica
   * Mailbox interface for GPU communication
   * ARM generic timer and BCM2837 local timer
   * ELF loader with libbfd-based symbol resolution
-  * [Module documentation](modules/README.md)
 
 * **Serial multiplexing protocol** for multi-channel communication over UART
-  * [Multiplexing documentation](docs/multiplexing.md)
 
 * **Extensible GNU Make build system**
-  * [Build system documentation](docs/build-system.md)
 
 * **Tutorial examples** with progressive complexity
-  * [Example tutorials](examples/README.md)
 
 ## Installation
 
@@ -156,7 +151,7 @@ BOOTLOADER = bootloaders/linked
 | `bootloaders/elf-symbol` | Loads kernel as ELF, resolves symbols at runtime | Programs using modules, dynamic features |
 | `bootloaders/elf-uart` | (WIP) Loads ELF via UART | Development without SD card reflashing |
 
-See [bootloaders](bootloaders/README.md) for detailed documentation on each.
+See [Bootloaders](2.-Bootloaders.md) for detailed documentation on each.
 
 ## Terminal Modes
 
@@ -170,7 +165,7 @@ Communication is multiplexed, allowing multiple channels over a single UART conn
 
 To switch between terminal sessions, use the **Terminal Keeper** extension in the VS Code sidebar.
 
-For protocol details and implementation guide, see [multiplexing.md](docs/multiplexing.md).
+For protocol details and implementation guide, see [Multiplexing](5.-Multiplexing.md).
 
 ## Architecture Overview
 
@@ -205,12 +200,12 @@ The Raspberry Pi boot sequence involves multiple stages:
 
 ## Documentation
 
-* [Build System](docs/build-system.md) — How the Makefile works, adding modules
-* [Multiplexing Protocol](docs/multiplexing.md) — Serial multiplexing for multi-channel I/O
-* [Modules](modules/README.md) — Available kernel modules and how to create new ones
-* [Hardware deployment](docs/hardware-deploy.md) — Instructions for running on real hardware
-* [Bootloaders](bootloaders/README.md) — Different bootloader options and their use cases
-* [Examples/Tutorials](examples/README.md) — Step-by-step tutorials from simple to complex
+* [Build System](6.-Build-system.md) — How the Makefile works, adding modules
+* [Multiplexing Protocol](5.-Multiplexing.md) — Serial multiplexing for multi-channel I/O
+* [Modules](3.-Modules.md) — Available kernel modules and how to create new ones
+* [Hardware deployment](4.-Hardware-deployment.md) — Instructions for running on real hardware
+* [Bootloaders](2.-Bootloaders.md) — Different bootloader options and their use cases
+* [Examples/Tutorials](1.-Examples.md) — Step-by-step tutorials from simple to complex
 
 ## Quick Reference
 
